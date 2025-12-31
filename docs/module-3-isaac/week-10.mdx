@@ -1,0 +1,77 @@
+---
+id: week-10
+title: "Week 10: Nav2 for Bipedal Movement"
+sidebar_label: "Week 10: Nav2"
+sidebar_position: 4
+description: Implement autonomous navigation for humanoid robots using the Nav2 stack.
+tags:
+  - nav2
+  - navigation
+  - path-planning
+  - bipedal
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 10: Nav2 for Bipedal Movement
+
+<LearningObjectives objectives={[
+  "Configure Nav2 for humanoid robot navigation",
+  "Implement path planning with A* and NavFn",
+  "Set up obstacle avoidance with costmaps",
+  "Adapt navigation behaviors for bipedal locomotion",
+]} />
+
+## Introduction
+
+Nav2 (Navigation 2) is ROS 2's navigation stack, providing path planning, obstacle avoidance, and behavior trees for autonomous robot navigation. Adapting it for humanoid robots requires special consideration of bipedal dynamics.
+
+## Nav2 Architecture
+
+```mermaid
+graph TB
+    A[Goal] --> B[Planner Server]
+    B --> C[Global Costmap]
+    B --> D[Path]
+    D --> E[Controller Server]
+    E --> F[Local Costmap]
+    E --> G[cmd_vel]
+```
+
+<Exercise
+  title="Configure Nav2 for Your Humanoid"
+  difficulty="advanced"
+  duration="90 minutes"
+  objectives={[
+    "Set up Nav2 with your humanoid model",
+    "Configure costmaps for bipedal navigation",
+    "Send navigation goals and monitor execution"
+  ]}
+  prerequisites={[
+    "Humanoid model in Gazebo/Isaac Sim",
+    "SLAM map available"
+  ]}
+>
+
+### Step 1: Install Nav2
+
+```bash title="Terminal"
+sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup
+```
+
+### Expected Output
+
+Your humanoid should navigate autonomously to goal positions while avoiding obstacles.
+
+</Exercise>
+
+## Summary
+
+- **Nav2** provides complete navigation capabilities for ROS 2
+- **Costmaps** represent navigable space and obstacles
+- **Behavior trees** enable complex navigation behaviors
+
+## Next Steps
+
+In [Module 4](/module-4-vla), you'll add voice commands and LLM planning for natural human-robot interaction.

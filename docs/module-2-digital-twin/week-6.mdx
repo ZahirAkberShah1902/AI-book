@@ -1,0 +1,133 @@
+---
+id: week-6
+title: "Week 6: Physics Simulation in Gazebo"
+sidebar_label: "Week 6: Gazebo"
+sidebar_position: 2
+description: Create realistic robot simulations using Gazebo with physics engines and sensor models.
+tags:
+  - gazebo
+  - simulation
+  - physics
+  - sensors
+  - digital-twin
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 6: Physics Simulation in Gazebo
+
+<LearningObjectives objectives={[
+  "Create Gazebo world files with realistic environments",
+  "Configure physics engines for accurate robot simulation",
+  "Add simulated sensors including cameras, LiDAR, and IMUs",
+  "Integrate your URDF robot model with Gazebo",
+]} />
+
+## Introduction
+
+Gazebo is a 3D robotics simulator that provides physics simulation, sensor modeling, and environment rendering. It allows you to test robot behaviors in a safe virtual environment before deploying to real hardware.
+
+## Gazebo Architecture
+
+```mermaid
+graph TB
+    A[World File] --> B[Gazebo Server]
+    B --> C[Physics Engine]
+    B --> D[Sensor Simulation]
+    B --> E[ROS 2 Bridge]
+    E --> F[ROS 2 Topics]
+```
+
+## Creating World Files
+
+World files define the simulation environment:
+
+```xml title="simple_world.sdf"
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="robot_world">
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+  </world>
+</sdf>
+```
+
+## Adding Sensors
+
+Gazebo simulates various sensor types:
+
+| Sensor | ROS 2 Topic Type | Use Case |
+|--------|-----------------|----------|
+| Camera | `sensor_msgs/Image` | Vision, object detection |
+| LiDAR | `sensor_msgs/LaserScan` | Navigation, mapping |
+| IMU | `sensor_msgs/Imu` | Balance, orientation |
+| Depth Camera | `sensor_msgs/PointCloud2` | 3D perception |
+
+<Exercise
+  title="Launch Your Robot in Gazebo"
+  difficulty="intermediate"
+  duration="45 minutes"
+  objectives={[
+    "Create a Gazebo world file",
+    "Spawn your URDF robot in simulation",
+    "Verify sensor data on ROS 2 topics"
+  ]}
+  prerequisites={[
+    "Completed Week 5 URDF model",
+    "Gazebo installed with ROS 2 integration"
+  ]}
+>
+
+### Step 1: Create Launch File
+
+```python title="gazebo.launch.py"
+from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    return LaunchDescription([
+        IncludeLaunchDescription(
+            'gazebo_ros', 'launch', 'gazebo.launch.py'
+        ),
+        Node(
+            package='gazebo_ros',
+            executable='spawn_entity.py',
+            arguments=['-entity', 'humanoid', '-topic', 'robot_description']
+        ),
+    ])
+```
+
+### Expected Output
+
+Gazebo should launch with your humanoid robot visible in the simulation.
+
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| Robot falls through ground | Check collision geometry in URDF |
+| No sensor data | Verify gazebo_ros plugins in URDF |
+
+</Exercise>
+
+## Summary
+
+- **Gazebo** provides physics-accurate robot simulation
+- **World files** define the simulation environment
+- **Sensors** can be simulated and publish to ROS 2 topics
+- **Physics engines** enable realistic robot dynamics
+
+## Next Steps
+
+In [Week 7](/module-2-digital-twin/week-7), you'll learn to use Unity for photorealistic rendering and advanced sensor simulation.

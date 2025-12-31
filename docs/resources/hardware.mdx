@@ -1,0 +1,113 @@
+---
+id: hardware
+title: Hardware Requirements
+sidebar_label: Hardware
+sidebar_position: 1
+description: Complete hardware and software requirements for the Physical AI & Humanoid Robotics course.
+---
+
+# Hardware Requirements
+
+This page lists all hardware and software requirements for completing the course exercises. Cloud alternatives are provided for students without access to high-end hardware.
+
+## Compute Requirements
+
+| Category | Minimum | Recommended | Notes |
+|----------|---------|-------------|-------|
+| **CPU** | 4 cores, 2.5 GHz | 8+ cores, 3.5 GHz | AMD or Intel |
+| **RAM** | 8 GB | 16+ GB | 32 GB for Isaac Sim |
+| **Storage** | 50 GB SSD | 100+ GB NVMe SSD | Fast storage improves build times |
+| **GPU** | Integrated | NVIDIA RTX 2060+ | Required for Isaac Sim |
+| **GPU VRAM** | - | 8+ GB | 12+ GB recommended for Isaac |
+
+:::tip Cloud Alternatives
+For GPU-intensive exercises, consider:
+- **AWS**: p3.2xlarge (NVIDIA V100)
+- **Google Cloud**: n1-standard-8 + NVIDIA T4
+- **Paperspace**: RTX 4000 instances
+:::
+
+## Software Requirements
+
+| Software | Version | Required For | Installation |
+|----------|---------|--------------|--------------|
+| **Ubuntu** | 22.04 LTS | All modules | [Download](https://ubuntu.com/download) |
+| **ROS 2** | Humble | Modules 1-4 | [Week 2 Guide](/intro/week-2) |
+| **Gazebo** | Garden | Module 2 | `sudo apt install ros-humble-gazebo-ros-pkgs` |
+| **Python** | 3.10+ | All modules | Included with Ubuntu |
+| **VS Code** | Latest | Development | `snap install code --classic` |
+
+### NVIDIA Software (Module 3)
+
+| Software | Version | VRAM Required |
+|----------|---------|---------------|
+| **Isaac Sim** | 2023.1+ | 8 GB |
+| **Isaac ROS** | 2.0+ | 4 GB |
+| **CUDA** | 12.0+ | - |
+| **TensorRT** | 8.6+ | - |
+
+## Module-Specific Requirements
+
+### Module 1: ROS 2
+
+- ROS 2 Humble desktop installation
+- Python 3.10 with pip
+- colcon build tools
+
+### Module 2: Digital Twin
+
+- Gazebo Garden
+- Unity 2022 LTS (optional)
+- ROS-Unity connector packages
+
+### Module 3: NVIDIA Isaac
+
+- NVIDIA GPU with 8+ GB VRAM
+- Isaac Sim 2023.1 or later
+- Isaac ROS packages
+
+### Module 4: VLA
+
+- OpenAI API key (for Whisper and GPT)
+- Microphone for voice input
+- PyTorch 2.0+
+
+## Network Requirements
+
+- Stable internet for package downloads
+- Access to GitHub, ROS repositories, NVIDIA downloads
+- ~20 GB download for initial setup
+
+## Recommended Development Setup
+
+```text
+┌─────────────────────────────────────────────┐
+│  Development Machine                        │
+│  ├── Ubuntu 22.04 LTS                       │
+│  ├── ROS 2 Humble                           │
+│  ├── Isaac Sim (if GPU available)           │
+│  └── VS Code with ROS extension             │
+└─────────────────────────────────────────────┘
+                    │
+                    │ SSH/Remote Desktop
+                    ▼
+┌─────────────────────────────────────────────┐
+│  Cloud GPU Instance (optional)              │
+│  ├── Ubuntu 22.04                           │
+│  ├── NVIDIA Driver + CUDA                   │
+│  └── Isaac Sim / Isaac ROS                  │
+└─────────────────────────────────────────────┘
+```
+
+## Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| NVIDIA driver not loading | Run `sudo ubuntu-drivers autoinstall` |
+| ROS 2 packages not found | Ensure you ran `source /opt/ros/humble/setup.bash` |
+| Gazebo crashes | Check GPU drivers, try software rendering |
+| Isaac Sim won't launch | Verify NVIDIA driver version, check VRAM |
+
+## Questions?
+
+If you encounter hardware-related issues, check the [Setup Guide](/resources/setup) or consult the [Glossary](/resources/glossary) for technical terms.

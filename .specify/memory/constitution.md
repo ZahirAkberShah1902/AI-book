@@ -1,55 +1,52 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: 1.0.0 → 1.1.0 (MINOR: Updated core principles)
+Modified principles:
+  - Clear Progressive Learning Structure: Updated description
+  - Added: Practical, Hands-on Examples
+  - Added: Comprehensive Tool Coverage
+  - Added: Student-Friendly Explanations
+  - Added: Documentation Standards
+  - Added: Accessibility and Readability
+  - Removed: Optional Urdu Translation Support
+Added sections: None
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md: ⚠ pending
+  - .specify/templates/spec-template.md: ⚠ pending
+  - .specify/templates/tasks-template.md: ⚠ pending
+  - .specify/templates/commands/*.md: ⚠ pending
+Follow-up TODOs:
+  - TODO(GOVERNANCE_AMENDMENT_PROCEDURE): Define procedure for constitution amendments.
+  - TODO(GOVERNANCE_VERSIONING_POLICY): Define policy for constitution versioning.
+  - TODO(GOVERNANCE_COMPLIANCE_REVIEW_EXPECTATIONS): Define expectations for compliance review.
+-->
+# Physical AI & Humanoid Robotics Textbook Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Clear, Progressive Learning Structure
+Organize chapters from beginner fundamentals to advanced robotics and AI concepts. Progress sequentially: foundations robotics math control systems → ROS 2 → sensor fusion simulation AI agents humanoid robotics. Maintain clear learning outcomes and summaries in each chapter.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Practical, Hands-on Examples
+Integrate practical, hands-on examples and code snippets to reinforce theoretical concepts and facilitate active learning.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Comprehensive Tool Coverage
+Provide comprehensive coverage and practical guidance on essential tools such as ROS 2, Gazebo, Unity, and NVIDIA Isaac.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Student-Friendly Explanations
+Present concepts with student-friendly explanations, real-world applications, and analogies to enhance understanding and engagement.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Documentation Standards
+Adhere to proper documentation standards, consistent formatting, and clear language throughout the textbook to ensure high quality and maintainability.
 
-### [PRINCIPLE_6_NAME]
-
-
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Accessibility and Readability
+Design content for accessibility and readability, catering to diverse learning backgrounds and ensuring ease of comprehension.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+TODO(GOVERNANCE_AMENDMENT_PROCEDURE): Define procedure for constitution amendments.
+TODO(GOVERNANCE_VERSIONING_POLICY): Define policy for constitution versioning.
+TODO(GOVERNANCE_COMPLIANCE_REVIEW_EXPECTATIONS): Define expectations for compliance review.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2025-12-30 | **Last Amended**: 2025-12-30

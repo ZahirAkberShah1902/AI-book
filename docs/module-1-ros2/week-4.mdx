@@ -1,0 +1,330 @@
+---
+id: week-4
+title: "Week 4: Python Integration with rclpy"
+sidebar_label: "Week 4: Python rclpy"
+sidebar_position: 3
+description: Create ROS 2 Python applications using rclpy for publishers, subscribers, services, and parameters.
+tags:
+  - ros2
+  - python
+  - rclpy
+  - publishers
+  - subscribers
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 4: Python Integration with rclpy
+
+<LearningObjectives objectives={[
+  "Create ROS 2 nodes using the rclpy Python library",
+  "Implement publishers and subscribers for topic communication",
+  "Build service servers and clients for request/response patterns",
+  "Handle parameters for node configuration",
+]} />
+
+## Introduction
+
+The `rclpy` library is the official Python client library for ROS 2. It provides a Pythonic interface to ROS 2's powerful communication primitives, making it easy to create nodes, publish messages, and build complex robotic systems.
+
+## Creating a Basic Node
+
+Every ROS 2 Python program starts with a node:
+
+```python title="minimal_node.py" showLineNumbers
+import rclpy
+from rclpy.node import Node
+
+class MinimalNode(Node):
+    def __init__(self):
+        super().__init__('minimal_node')  # Node name
+        self.get_logger().info('Node started!')
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = MinimalNode()
+    rclpy.spin(node)  # Keep node running
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+<details>
+<summary>Expected Output</summary>
+
+```
+[INFO] [minimal_node]: Node started!
+```
+
+</details>
+
+## Publishers
+
+Publishers send messages to topics:
+
+```python title="publisher_node.py" showLineNumbers {12-14,17-19}
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class PublisherNode(Node):
+    def __init__(self):
+        super().__init__('publisher_node')
+
+        # Create publisher
+        # Args: message type, topic name, queue size
+        self.publisher_ = self.create_publisher(
+            String,
+            'chatter',
+            10
+        )
+
+        # Create timer to publish periodically
+        timer_period = 0.5  # seconds
+        self.timer = self.create_timer(timer_period, self.timer_callback)
+        self.count = 0
+
+    def timer_callback(self):
+        msg = String()
+        msg.data = f'Hello World: {self.count}'
+        self.publisher_.publish(msg)
+        self.get_logger().info(f'Publishing: "{msg.data}"')
+        self.count += 1
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = PublisherNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+## Subscribers
+
+Subscribers receive messages from topics:
+
+```python title="subscriber_node.py" showLineNumbers {10-14}
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class SubscriberNode(Node):
+    def __init__(self):
+        super().__init__('subscriber_node')
+
+        # Create subscriber
+        self.subscription = self.create_subscription(
+            String,
+            'chatter',
+            self.listener_callback,
+            10
+        )
+
+    def listener_callback(self, msg):
+        self.get_logger().info(f'I heard: "{msg.data}"')
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SubscriberNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+<Exercise
+  title="Create Your First ROS 2 Publisher"
+  difficulty="beginner"
+  duration="45 minutes"
+  objectives={[
+    "Create a ROS 2 Python package",
+    "Implement a publisher node",
+    "Verify message transmission with ros2 topic"
+  ]}
+  prerequisites={[
+    "ROS 2 Humble installed",
+    "Workspace configured at ~/ros2_ws"
+  ]}
+>
+
+### Step 1: Create Package
+
+```bash title="Terminal"
+cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_python my_publisher --dependencies rclpy std_msgs
+```
+
+### Step 2: Create Publisher Node
+
+Create the file `~/ros2_ws/src/my_publisher/my_publisher/talker.py`:
+
+```python title="talker.py"
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class Talker(Node):
+    def __init__(self):
+        super().__init__('talker')
+        self.publisher_ = self.create_publisher(String, 'chatter', 10)
+        self.timer = self.create_timer(0.5, self.timer_callback)
+        self.count = 0
+
+    def timer_callback(self):
+        msg = String()
+        msg.data = f'Hello World: {self.count}'
+        self.publisher_.publish(msg)
+        self.get_logger().info(f'Publishing: "{msg.data}"')
+        self.count += 1
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = Talker()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+### Step 3: Update setup.py
+
+Edit `~/ros2_ws/src/my_publisher/setup.py` and add the entry point:
+
+```python
+entry_points={
+    'console_scripts': [
+        'talker = my_publisher.talker:main',
+    ],
+},
+```
+
+### Step 4: Build and Run
+
+```bash title="Terminal"
+cd ~/ros2_ws
+colcon build --packages-select my_publisher
+source install/setup.bash
+ros2 run my_publisher talker
+```
+
+### Step 5: Verify in Another Terminal
+
+```bash title="Terminal 2"
+ros2 topic echo /chatter
+```
+
+### Expected Output
+
+Terminal 1:
+```
+[INFO] [talker]: Publishing: "Hello World: 0"
+[INFO] [talker]: Publishing: "Hello World: 1"
+```
+
+Terminal 2:
+```
+data: 'Hello World: 0'
+---
+data: 'Hello World: 1'
+```
+
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| Package not found | Ensure you sourced: `source ~/ros2_ws/install/setup.bash` |
+| Import error | Check `package.xml` has rclpy and std_msgs dependencies |
+
+</Exercise>
+
+## Services
+
+Services provide request/response communication:
+
+```python title="service_server.py" showLineNumbers
+from example_interfaces.srv import AddTwoInts
+import rclpy
+from rclpy.node import Node
+
+class AdditionService(Node):
+    def __init__(self):
+        super().__init__('addition_service')
+        self.srv = self.create_service(
+            AddTwoInts,
+            'add_two_ints',
+            self.add_callback
+        )
+
+    def add_callback(self, request, response):
+        response.sum = request.a + request.b
+        self.get_logger().info(f'{request.a} + {request.b} = {response.sum}')
+        return response
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = AdditionService()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+## Parameters
+
+Parameters allow runtime configuration of nodes:
+
+```python title="param_node.py" showLineNumbers {8-11}
+import rclpy
+from rclpy.node import Node
+
+class ParameterNode(Node):
+    def __init__(self):
+        super().__init__('param_node')
+
+        # Declare parameters with defaults
+        self.declare_parameter('robot_name', 'default_robot')
+        self.declare_parameter('max_speed', 1.0)
+
+        # Get parameter values
+        robot_name = self.get_parameter('robot_name').value
+        max_speed = self.get_parameter('max_speed').value
+
+        self.get_logger().info(f'Robot: {robot_name}, Max Speed: {max_speed}')
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = ParameterNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+```
+
+Run with custom parameters:
+
+```bash title="Terminal"
+ros2 run my_package param_node --ros-args -p robot_name:=my_humanoid -p max_speed:=2.5
+```
+
+## Summary
+
+- **rclpy** is the Python client library for ROS 2
+- **Nodes** are created by extending the `Node` class
+- **Publishers** send messages to topics with `create_publisher()`
+- **Subscribers** receive messages with `create_subscription()`
+- **Services** provide request/response with `create_service()` and `create_client()`
+- **Parameters** enable runtime configuration with `declare_parameter()`
+
+## Next Steps
+
+In [Week 5](/module-1-ros2/week-5), you'll learn to describe robot geometry using URDF, creating accurate models of humanoid robots for simulation and visualization.

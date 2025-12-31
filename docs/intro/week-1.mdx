@@ -1,0 +1,162 @@
+---
+id: week-1
+title: "Week 1: The Physical AI Landscape"
+sidebar_label: "Week 1: Physical AI Landscape"
+sidebar_position: 2
+description: Explore the convergence of robotics and artificial intelligence, understanding the current state and future of physical AI.
+tags:
+  - introduction
+  - physical-ai
+  - humanoid-robotics
+  - overview
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+
+# Week 1: The Physical AI Landscape
+
+<LearningObjectives objectives={[
+  "Define Physical AI and explain its significance in modern robotics",
+  "Identify key applications of humanoid robots across industries",
+  "Understand the technology stack that enables intelligent physical systems",
+  "Recognize the challenges unique to embodied AI systems",
+]} />
+
+## Introduction
+
+Physical AI represents the convergence of artificial intelligence with physical systems—robots that can perceive, reason, and act in the real world. Unlike purely digital AI systems, physical AI must contend with the complexities of the physical environment: uncertainty in sensing, real-time constraints, and the consequences of physical actions.
+
+## What is Physical AI?
+
+Physical AI combines three fundamental capabilities:
+
+```mermaid
+graph LR
+    A[Perception] --> D[Physical AI]
+    B[Reasoning] --> D
+    C[Action] --> D
+    D --> E[Real-World Impact]
+```
+
+### Perception
+Robots must sense their environment through cameras, LiDAR, touch sensors, and other modalities. Unlike humans, robots don't have millions of years of evolution optimizing their perceptual systems.
+
+### Reasoning
+Given sensory input, physical AI systems must understand context, plan actions, and make decisions—often under time pressure and with incomplete information.
+
+### Action
+The robot must execute physical movements precisely, accounting for dynamics, safety constraints, and environmental interactions.
+
+## The Humanoid Robot Revolution
+
+Humanoid robots represent a particularly ambitious form of physical AI. By mimicking human form, they can:
+
+- **Navigate human environments** without modification
+- **Use human tools** designed for our hands and bodies
+- **Interact naturally** with humans through familiar gestures and movements
+- **Transfer learning** from human demonstrations more directly
+
+### Current State of the Field
+
+| Company | Robot | Key Features |
+|---------|-------|--------------|
+| Tesla | Optimus | General-purpose, neural net control |
+| Boston Dynamics | Atlas | Dynamic locomotion, manipulation |
+| Figure AI | Figure 01 | ChatGPT integration, warehouse tasks |
+| Agility Robotics | Digit | Bipedal, designed for logistics |
+| Sanctuary AI | Phoenix | Dexterous manipulation |
+
+## Technology Stack Overview
+
+This course covers the complete stack for building intelligent humanoid robots:
+
+```mermaid
+graph TB
+    subgraph "Module 4: VLA"
+        VLA[Vision-Language-Action]
+        LLM[LLM Planning]
+        Voice[Voice Commands]
+    end
+
+    subgraph "Module 3: Isaac"
+        IsaacSim[Isaac Sim]
+        IsaacROS[Isaac ROS]
+        Nav[Nav2 Navigation]
+    end
+
+    subgraph "Module 2: Digital Twin"
+        Gazebo[Gazebo Simulation]
+        Unity[Unity Rendering]
+    end
+
+    subgraph "Module 1: ROS 2"
+        ROS[ROS 2 Core]
+        URDF[Robot Description]
+        Control[Control Systems]
+    end
+
+    VLA --> IsaacROS
+    LLM --> Nav
+    IsaacSim --> Gazebo
+    IsaacROS --> ROS
+    Unity --> Gazebo
+    Nav --> Control
+    Control --> URDF
+```
+
+## Challenges in Physical AI
+
+Building effective physical AI systems requires solving several interconnected challenges:
+
+### 1. The Reality Gap
+Simulation never perfectly matches reality. Strategies for bridging this gap include:
+- Domain randomization
+- System identification
+- Sim-to-real transfer learning
+
+### 2. Real-Time Constraints
+Physical systems operate in continuous time. A robot can't pause to think—it must respond to falling objects, moving obstacles, and dynamic environments in milliseconds.
+
+### 3. Safety
+Unlike software bugs, physical AI failures can cause real harm. Safety must be designed into every layer of the system.
+
+### 4. Generalization
+Robots must handle novel situations not seen during training. This requires robust perception, flexible planning, and graceful degradation when uncertain.
+
+## Industry Applications
+
+Physical AI is transforming multiple industries:
+
+:::tip Manufacturing
+Humanoid robots can work alongside humans on assembly lines, adapting to changing tasks without requiring specialized tooling.
+:::
+
+:::tip Healthcare
+Robots assist with patient mobility, medication delivery, and repetitive tasks, allowing healthcare workers to focus on care.
+:::
+
+:::tip Logistics
+Warehouse robots navigate complex environments, pick diverse items, and load vehicles—tasks that require human-like adaptability.
+:::
+
+:::tip Domestic
+Home robots are moving beyond vacuuming to assist with cooking, cleaning, and eldercare—requiring safe human interaction.
+:::
+
+## Summary
+
+- **Physical AI** combines perception, reasoning, and action for real-world robot intelligence
+- **Humanoid robots** are uniquely suited for human environments and tools
+- The **technology stack** spans from low-level control (ROS 2) to high-level reasoning (VLA models)
+- Key **challenges** include the reality gap, real-time operation, safety, and generalization
+- **Applications** span manufacturing, healthcare, logistics, and domestic settings
+
+## Next Steps
+
+In [Week 2](/intro/week-2), we'll set up your development environment with all the tools needed to build physical AI systems, including ROS 2, simulation environments, and the NVIDIA Isaac platform.
+
+## Further Reading
+
+- [IEEE Spectrum: Humanoid Robots](https://spectrum.ieee.org/topic/robotics/)
+- [ROS 2 Documentation](https://docs.ros.org/)
+- [NVIDIA Isaac Platform](https://developer.nvidia.com/isaac)

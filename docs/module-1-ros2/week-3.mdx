@@ -1,0 +1,317 @@
+---
+id: week-3
+title: "Week 3: ROS 2 Architecture Fundamentals"
+sidebar_label: "Week 3: ROS 2 Architecture"
+sidebar_position: 2
+description: Learn the core concepts of ROS 2 including computation graphs, nodes, topics, services, and actions.
+tags:
+  - ros2
+  - nodes
+  - topics
+  - services
+  - computation-graph
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 3: ROS 2 Architecture Fundamentals
+
+<LearningObjectives objectives={[
+  "Explain the ROS 2 computation graph and its components",
+  "Create and manage ROS 2 nodes using CLI tools",
+  "Understand topics, services, and actions for inter-node communication",
+  "Use ROS 2 CLI tools for debugging and introspection",
+]} />
+
+## Introduction
+
+ROS 2 (Robot Operating System 2) isn't actually an operating system—it's middleware that provides communication between distributed robotic components. Think of it as the nervous system of your robot, allowing different parts to communicate and coordinate.
+
+## The Computation Graph
+
+The computation graph is ROS 2's way of representing all the running nodes and the connections between them.
+
+```mermaid
+graph LR
+    subgraph "ROS 2 Computation Graph"
+        A[Camera Node] -->|Image Topic| B[Perception Node]
+        B -->|Detection Topic| C[Planning Node]
+        C -->|Command Topic| D[Control Node]
+        D -->|Feedback Topic| C
+        E[Sensor Node] -->|IMU Topic| C
+    end
+```
+
+### Key Components
+
+| Component | Purpose | Example |
+|-----------|---------|---------|
+| **Node** | A single process that performs computation | Camera driver, object detector |
+| **Topic** | Named bus for streaming data (pub/sub) | `/camera/image`, `/cmd_vel` |
+| **Service** | Request/response communication | `/get_map`, `/reset_robot` |
+| **Action** | Long-running tasks with feedback | `/navigate_to_pose` |
+| **Parameter** | Configuration values for nodes | `max_speed`, `camera_fps` |
+
+## Nodes
+
+Nodes are the fundamental building blocks of ROS 2 applications. Each node should handle a single, modular purpose.
+
+### Creating a Node
+
+```bash title="Terminal"
+# Run a demo node
+ros2 run demo_nodes_cpp talker
+```
+
+### Listing Active Nodes
+
+```bash title="Terminal"
+ros2 node list
+```
+
+<details>
+<summary>Expected Output</summary>
+
+```
+/talker
+```
+
+</details>
+
+### Node Information
+
+```bash title="Terminal"
+ros2 node info /talker
+```
+
+<details>
+<summary>Expected Output</summary>
+
+```
+/talker
+  Subscribers:
+
+  Publishers:
+    /chatter: std_msgs/msg/String
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /talker/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    ...
+```
+
+</details>
+
+## Topics
+
+Topics enable publish/subscribe communication. Publishers send messages without knowing who receives them; subscribers receive messages without knowing who sent them.
+
+### Topic Commands
+
+```bash title="Terminal"
+# List all topics
+ros2 topic list
+
+# Show topic info
+ros2 topic info /chatter
+
+# Echo messages on a topic
+ros2 topic echo /chatter
+
+# Publish to a topic
+ros2 topic pub /chatter std_msgs/msg/String "data: 'Hello ROS 2'"
+```
+
+### Message Types
+
+ROS 2 uses typed messages. Common message packages include:
+
+- `std_msgs` - Standard primitives (String, Int32, Float64)
+- `geometry_msgs` - Geometric primitives (Pose, Twist, Vector3)
+- `sensor_msgs` - Sensor data (Image, LaserScan, Imu)
+
+```bash title="Terminal"
+# Show message definition
+ros2 interface show std_msgs/msg/String
+```
+
+<details>
+<summary>Expected Output</summary>
+
+```
+string data
+```
+
+</details>
+
+## Services
+
+Services provide synchronous request/response communication—like a function call across nodes.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Service
+    Client->>Service: Request
+    Service-->>Client: Response
+```
+
+### Service Commands
+
+```bash title="Terminal"
+# List all services
+ros2 service list
+
+# Show service type
+ros2 service type /talker/describe_parameters
+
+# Call a service
+ros2 service call /talker/get_parameters rcl_interfaces/srv/GetParameters "{names: ['use_sim_time']}"
+```
+
+## Actions
+
+Actions handle long-running tasks with feedback and the ability to cancel.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Action Server
+    Client->>Action Server: Goal
+    Action Server-->>Client: Goal Accepted
+    loop While executing
+        Action Server-->>Client: Feedback
+    end
+    Action Server-->>Client: Result
+```
+
+### Action Commands
+
+```bash title="Terminal"
+# List all actions
+ros2 action list
+
+# Show action info
+ros2 action info /turtle1/rotate_absolute
+```
+
+<Exercise
+  title="Explore the ROS 2 Computation Graph"
+  difficulty="beginner"
+  duration="30 minutes"
+  objectives={[
+    "Run multiple interconnected nodes",
+    "Visualize the computation graph",
+    "Use CLI tools for introspection"
+  ]}
+  prerequisites={[
+    "ROS 2 Humble installed",
+    "Completed Week 2 environment setup"
+  ]}
+>
+
+### Step 1: Launch Turtlesim
+
+```bash title="Terminal 1"
+ros2 run turtlesim turtlesim_node
+```
+
+### Step 2: Launch Teleop in Another Terminal
+
+```bash title="Terminal 2"
+ros2 run turtlesim turtle_teleop_key
+```
+
+### Step 3: Explore the Graph
+
+In a third terminal:
+
+```bash title="Terminal 3"
+# List all nodes
+ros2 node list
+
+# List all topics
+ros2 topic list
+
+# See topic connections
+ros2 topic info /turtle1/cmd_vel
+```
+
+### Step 4: Visualize with rqt_graph
+
+```bash title="Terminal 3"
+ros2 run rqt_graph rqt_graph
+```
+
+### Expected Output
+
+You should see a graph showing:
+- `/turtlesim` node
+- `/teleop_turtle` node
+- `/turtle1/cmd_vel` topic connecting them
+
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| rqt_graph not found | `sudo apt install ros-humble-rqt-graph` |
+| No graph displayed | Refresh the graph in the GUI |
+
+</Exercise>
+
+## Quality of Service (QoS)
+
+QoS policies determine message delivery guarantees:
+
+| Policy | Options | Use Case |
+|--------|---------|----------|
+| **Reliability** | Reliable / Best Effort | Sensor data vs. commands |
+| **Durability** | Transient Local / Volatile | Late-joining subscribers |
+| **History** | Keep Last / Keep All | Message buffering |
+| **Depth** | 1-N | Buffer size |
+
+```python title="qos_example.py"
+from rclpy.qos import QoSProfile, ReliabilityPolicy
+
+# Sensor data - best effort, don't wait for slow subscribers
+sensor_qos = QoSProfile(
+    reliability=ReliabilityPolicy.BEST_EFFORT,
+    depth=10
+)
+
+# Commands - reliable, ensure delivery
+command_qos = QoSProfile(
+    reliability=ReliabilityPolicy.RELIABLE,
+    depth=1
+)
+```
+
+## DDS Middleware
+
+ROS 2 uses the Data Distribution Service (DDS) standard for communication. This provides:
+
+- **Automatic discovery** - Nodes find each other without configuration
+- **QoS policies** - Fine-grained control over message delivery
+- **Security** - Built-in encryption and authentication
+- **Interoperability** - Multiple DDS vendors supported
+
+## Summary
+
+- The **computation graph** represents nodes and their connections
+- **Nodes** are single-purpose processes that communicate via ROS 2
+- **Topics** enable streaming publish/subscribe communication
+- **Services** provide synchronous request/response patterns
+- **Actions** handle long-running tasks with feedback
+- **QoS policies** control message delivery guarantees
+- **DDS middleware** provides the underlying communication
+
+## Next Steps
+
+In [Week 4](/module-1-ros2/week-4), you'll learn to create ROS 2 nodes in Python using the rclpy client library, implementing publishers, subscribers, and services.
+
+## Further Reading
+
+- [ROS 2 Concepts](https://docs.ros.org/en/humble/Concepts.html)
+- [Understanding Topics](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html)
+- [DDS and ROS 2](https://design.ros2.org/articles/ros_on_dds.html)

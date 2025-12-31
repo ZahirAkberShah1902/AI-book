@@ -1,0 +1,91 @@
+---
+id: week-7
+title: "Week 7: High-Fidelity Rendering in Unity"
+sidebar_label: "Week 7: Unity"
+sidebar_position: 3
+description: Integrate Unity with ROS 2 for photorealistic environments and advanced sensor simulation.
+tags:
+  - unity
+  - rendering
+  - synthetic-data
+  - ros-integration
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 7: High-Fidelity Rendering in Unity
+
+<LearningObjectives objectives={[
+  "Set up Unity with ROS 2 TCP Connector",
+  "Create photorealistic environments for perception training",
+  "Generate synthetic training data with domain randomization",
+  "Implement advanced sensor simulation in Unity",
+]} />
+
+## Introduction
+
+Unity provides photorealistic rendering capabilities that complement Gazebo's physics simulation. By integrating Unity with ROS 2, you can generate high-quality synthetic data for training perception systems.
+
+## Unity-ROS Integration
+
+Unity connects to ROS 2 via TCP:
+
+```mermaid
+graph LR
+    A[Unity] -->|TCP| B[ROS-TCP-Endpoint]
+    B --> C[ROS 2 Topics]
+    C --> D[ROS 2 Nodes]
+```
+
+## Setting Up Unity
+
+1. Install Unity Hub and Unity 2022 LTS
+2. Create a new 3D URP project
+3. Import the ROS-TCP-Connector package
+4. Configure the ROS connection settings
+
+<Exercise
+  title="Create a Unity-ROS Scene"
+  difficulty="intermediate"
+  duration="60 minutes"
+  objectives={[
+    "Set up Unity with ROS-TCP-Connector",
+    "Create a simple environment",
+    "Publish camera images to ROS 2"
+  ]}
+  prerequisites={[
+    "Unity 2022 LTS installed",
+    "ROS 2 Humble running"
+  ]}
+>
+
+### Step 1: Install ROS TCP Connector
+
+In Unity Package Manager, add package from git URL:
+```
+https://github.com/Unity-Technologies/ROS-TCP-Connector.git?path=/com.unity.robotics.ros-tcp-connector
+```
+
+### Step 2: Configure ROS Settings
+
+Go to Robotics > ROS Settings and set:
+- Protocol: ROS2
+- ROS IP Address: localhost
+- ROS Port: 10000
+
+### Expected Output
+
+Unity should connect to ROS 2 and publish camera data.
+
+</Exercise>
+
+## Summary
+
+- **Unity** provides photorealistic rendering for robotics
+- **ROS-TCP-Connector** enables Unity-ROS 2 communication
+- **Synthetic data** generation accelerates perception training
+
+## Next Steps
+
+In [Module 3](/module-3-isaac), you'll explore NVIDIA Isaac for GPU-accelerated simulation and perception.

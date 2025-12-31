@@ -1,0 +1,257 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Docusaurus Configuration for Physical AI Textbook",
+  "description": "JSON Schema for docusaurus.config.ts configuration",
+  "type": "object",
+  "required": ["title", "tagline", "url", "baseUrl", "organizationName", "projectName", "presets", "themeConfig"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Site title displayed in browser tab and header",
+      "const": "Physical AI & Humanoid Robotics"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Site tagline for SEO and display"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Production URL for the site"
+    },
+    "baseUrl": {
+      "type": "string",
+      "description": "Base URL path (e.g., '/' or '/repo-name/')",
+      "default": "/"
+    },
+    "organizationName": {
+      "type": "string",
+      "description": "GitHub organization or username for deployment"
+    },
+    "projectName": {
+      "type": "string",
+      "description": "GitHub repository name for deployment"
+    },
+    "trailingSlash": {
+      "type": "boolean",
+      "description": "Whether to add trailing slashes to URLs",
+      "default": false
+    },
+    "onBrokenLinks": {
+      "type": "string",
+      "enum": ["throw", "warn", "ignore"],
+      "default": "throw",
+      "description": "Behavior when broken links are detected"
+    },
+    "onBrokenMarkdownLinks": {
+      "type": "string",
+      "enum": ["throw", "warn", "ignore"],
+      "default": "warn",
+      "description": "Behavior when broken markdown links are detected"
+    },
+    "i18n": {
+      "type": "object",
+      "properties": {
+        "defaultLocale": {
+          "type": "string",
+          "const": "en"
+        },
+        "locales": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["en"]
+        }
+      }
+    },
+    "markdown": {
+      "type": "object",
+      "required": ["mermaid"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["mdx", "md", "detect"],
+          "default": "mdx"
+        },
+        "mermaid": {
+          "type": "boolean",
+          "const": true,
+          "description": "Enable Mermaid diagram rendering"
+        }
+      }
+    },
+    "presets": {
+      "type": "array",
+      "description": "Docusaurus presets configuration",
+      "items": {
+        "type": "array",
+        "items": [
+          { "type": "string", "const": "@docusaurus/preset-classic" },
+          {
+            "type": "object",
+            "properties": {
+              "docs": {
+                "type": "object",
+                "properties": {
+                  "sidebarPath": { "type": "string" },
+                  "routeBasePath": {
+                    "type": "string",
+                    "description": "Base path for docs (use '/' to make docs the homepage)"
+                  },
+                  "editUrl": { "type": "string", "format": "uri" },
+                  "showLastUpdateTime": { "type": "boolean", "default": true },
+                  "showLastUpdateAuthor": { "type": "boolean", "default": true }
+                }
+              },
+              "blog": {
+                "oneOf": [
+                  { "type": "boolean", "const": false },
+                  { "type": "object" }
+                ],
+                "description": "Blog plugin config (false to disable)"
+              },
+              "theme": {
+                "type": "object",
+                "properties": {
+                  "customCss": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "themes": {
+      "type": "array",
+      "description": "Additional themes",
+      "items": {
+        "oneOf": [
+          { "type": "string" },
+          { "type": "array" }
+        ]
+      },
+      "contains": {
+        "const": "@docusaurus/theme-mermaid"
+      }
+    },
+    "themeConfig": {
+      "type": "object",
+      "required": ["navbar", "footer", "prism", "colorMode"],
+      "properties": {
+        "navbar": {
+          "type": "object",
+          "required": ["title", "items"],
+          "properties": {
+            "title": { "type": "string" },
+            "logo": {
+              "type": "object",
+              "properties": {
+                "alt": { "type": "string" },
+                "src": { "type": "string" }
+              }
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": { "type": "string" },
+                  "sidebarId": { "type": "string" },
+                  "position": { "type": "string", "enum": ["left", "right"] },
+                  "label": { "type": "string" },
+                  "href": { "type": "string" },
+                  "to": { "type": "string" }
+                }
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "footer": {
+          "type": "object",
+          "properties": {
+            "style": { "type": "string", "enum": ["dark", "light"] },
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": { "type": "string" },
+                        "to": { "type": "string" },
+                        "href": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "copyright": { "type": "string" }
+          }
+        },
+        "prism": {
+          "type": "object",
+          "required": ["theme", "darkTheme", "additionalLanguages"],
+          "properties": {
+            "theme": { "type": "object" },
+            "darkTheme": { "type": "object" },
+            "additionalLanguages": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "python" },
+              "description": "Must include python, yaml, cpp, bash at minimum"
+            }
+          }
+        },
+        "colorMode": {
+          "type": "object",
+          "properties": {
+            "defaultMode": {
+              "type": "string",
+              "enum": ["light", "dark"],
+              "default": "light"
+            },
+            "disableSwitch": { "type": "boolean", "default": false },
+            "respectPrefersColorScheme": { "type": "boolean", "default": true }
+          }
+        },
+        "tableOfContents": {
+          "type": "object",
+          "properties": {
+            "minHeadingLevel": { "type": "integer", "minimum": 2, "maximum": 6 },
+            "maxHeadingLevel": { "type": "integer", "minimum": 2, "maximum": 6 }
+          }
+        },
+        "docs": {
+          "type": "object",
+          "properties": {
+            "sidebar": {
+              "type": "object",
+              "properties": {
+                "hideable": { "type": "boolean", "default": true },
+                "autoCollapseCategories": { "type": "boolean", "default": true }
+              }
+            }
+          }
+        },
+        "algolia": {
+          "type": "object",
+          "description": "Algolia DocSearch configuration (optional - use local search initially)",
+          "properties": {
+            "appId": { "type": "string" },
+            "apiKey": { "type": "string" },
+            "indexName": { "type": "string" },
+            "contextualSearch": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+---
+id: week-8
+title: "Week 8: Isaac Sim Fundamentals"
+sidebar_label: "Week 8: Isaac Sim"
+sidebar_position: 2
+description: Learn NVIDIA Isaac Sim for photorealistic simulation and synthetic data generation.
+tags:
+  - isaac-sim
+  - nvidia
+  - simulation
+  - synthetic-data
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 8: Isaac Sim Fundamentals
+
+<LearningObjectives objectives={[
+  "Navigate the Isaac Sim interface and workflow",
+  "Import and configure robot models in Isaac Sim",
+  "Set up photorealistic rendering with RTX",
+  "Generate synthetic training data at scale",
+]} />
+
+## Introduction
+
+NVIDIA Isaac Sim is a GPU-accelerated robotics simulator built on the Omniverse platform. It provides photorealistic rendering, accurate physics, and seamless integration with AI training pipelines.
+
+## Isaac Sim Architecture
+
+```mermaid
+graph TB
+    A[Isaac Sim] --> B[Omniverse Kit]
+    B --> C[RTX Renderer]
+    B --> D[PhysX Physics]
+    A --> E[Isaac Extensions]
+    E --> F[ROS 2 Bridge]
+    E --> G[Replicator]
+```
+
+## Key Features
+
+| Feature | Description |
+|---------|-------------|
+| RTX Ray Tracing | Photorealistic rendering |
+| PhysX 5 | GPU-accelerated physics |
+| Replicator | Synthetic data generation |
+| ROS 2 Bridge | Native ROS integration |
+
+<Exercise
+  title="First Steps with Isaac Sim"
+  difficulty="intermediate"
+  duration="45 minutes"
+  objectives={[
+    "Launch Isaac Sim and explore the interface",
+    "Import a robot model",
+    "Run a basic simulation"
+  ]}
+  prerequisites={[
+    "NVIDIA GPU with 8GB+ VRAM",
+    "Isaac Sim installed"
+  ]}
+>
+
+### Step 1: Launch Isaac Sim
+
+```bash title="Terminal"
+cd ~/.local/share/ov/pkg/isaac_sim-*/
+./isaac-sim.sh
+```
+
+### Expected Output
+
+Isaac Sim should launch with the default empty scene.
+
+</Exercise>
+
+## Summary
+
+- **Isaac Sim** provides GPU-accelerated photorealistic simulation
+- **RTX rendering** enables realistic sensor simulation
+- **Replicator** generates synthetic training data
+
+## Next Steps
+
+In [Week 9](/module-3-isaac/week-9), you'll integrate Isaac ROS for GPU-accelerated perception pipelines.

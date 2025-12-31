@@ -1,0 +1,199 @@
+---
+id: glossary
+title: Technical Glossary
+sidebar_label: Glossary
+sidebar_position: 2
+description: Definitions of technical terms used throughout the Physical AI & Humanoid Robotics course.
+---
+
+# Technical Glossary
+
+A comprehensive glossary of terms used throughout this course. Click on any term to see its definition and context within the curriculum.
+
+## A
+
+### Action (ROS 2) {#action}
+A communication pattern for long-running tasks with feedback. Unlike services, actions can be canceled and provide progress updates.
+**See Also**: [Week 3: ROS 2 Architecture](/module-1-ros2/week-3)
+
+### Ament {#ament}
+The build system used by ROS 2, replacing catkin from ROS 1. Supports both CMake and Python packages.
+**See Also**: [Week 2: Environment Setup](/intro/week-2)
+
+## C
+
+### Colcon {#colcon}
+The command-line tool for building ROS 2 workspaces. Handles package dependencies and parallel compilation.
+**See Also**: [Week 2: Environment Setup](/intro/week-2)
+
+### Computation Graph {#computation-graph}
+The network of ROS 2 nodes and their connections via topics, services, and actions.
+**See Also**: [Week 3: ROS 2 Architecture](/module-1-ros2/week-3)
+
+### Costmap {#costmap}
+A 2D grid representing navigable space, obstacles, and inflation zones used by Nav2 for path planning.
+**See Also**: [Week 10: Nav2](/module-3-isaac/week-10)
+
+## D
+
+### DDS {#dds}
+**Data Distribution Service** - The middleware standard underlying ROS 2 communication, providing discovery, QoS, and security.
+**See Also**: [Week 3: ROS 2 Architecture](/module-1-ros2/week-3)
+
+### Digital Twin {#digital-twin}
+A virtual replica of a physical robot that behaves identically in simulation, enabling testing without hardware.
+**See Also**: [Module 2: Digital Twin](/module-2-digital-twin)
+
+### Domain Randomization {#domain-randomization}
+A sim-to-real technique that varies simulation parameters (textures, lighting, physics) to improve real-world transfer.
+**See Also**: [Week 8: Isaac Sim](/module-3-isaac/week-8)
+
+## G
+
+### Gazebo {#gazebo}
+An open-source 3D robotics simulator with physics, sensor simulation, and ROS integration.
+**See Also**: [Week 6: Gazebo](/module-2-digital-twin/week-6)
+
+## I
+
+### IMU {#imu}
+**Inertial Measurement Unit** - A sensor combining accelerometers and gyroscopes to measure orientation and movement.
+**See Also**: [Week 6: Gazebo](/module-2-digital-twin/week-6)
+
+### Isaac ROS {#isaac-ros}
+NVIDIA's GPU-accelerated ROS 2 packages for perception, including VSLAM and DNN inference.
+**See Also**: [Week 9: Isaac ROS](/module-3-isaac/week-9)
+
+### Isaac Sim {#isaac-sim}
+NVIDIA's GPU-accelerated robotics simulator built on Omniverse with photorealistic rendering.
+**See Also**: [Week 8: Isaac Sim](/module-3-isaac/week-8)
+
+## J
+
+### Joint {#joint}
+A connection between two links in a URDF that defines relative motion (revolute, prismatic, fixed, etc.).
+**See Also**: [Week 5: URDF](/module-1-ros2/week-5)
+
+## L
+
+### LiDAR {#lidar}
+**Light Detection and Ranging** - A sensor that measures distance using laser pulses, producing point clouds or scan data.
+**See Also**: [Week 6: Gazebo](/module-2-digital-twin/week-6)
+
+### Link {#link}
+A rigid body in a URDF robot description, with visual, collision, and inertial properties.
+**See Also**: [Week 5: URDF](/module-1-ros2/week-5)
+
+### LLM {#llm}
+**Large Language Model** - Neural networks trained on text that can understand and generate natural language, used for robot task planning.
+**See Also**: [Week 12: LLM Planning](/module-4-vla/week-12)
+
+## N
+
+### Nav2 {#nav2}
+The ROS 2 navigation stack providing path planning, obstacle avoidance, and behavior management.
+**See Also**: [Week 10: Nav2](/module-3-isaac/week-10)
+
+### Node {#node}
+The fundamental unit of computation in ROS 2—a single process that performs a specific function.
+**See Also**: [Week 3: ROS 2 Architecture](/module-1-ros2/week-3)
+
+## O
+
+### Odometry {#odometry}
+Estimation of robot position and orientation over time based on sensor data (wheel encoders, visual, inertial).
+**See Also**: [Week 9: Isaac ROS](/module-3-isaac/week-9)
+
+### Omniverse {#omniverse}
+NVIDIA's platform for 3D design collaboration and simulation, the foundation for Isaac Sim.
+**See Also**: [Week 8: Isaac Sim](/module-3-isaac/week-8)
+
+## P
+
+### PhysX {#physx}
+NVIDIA's physics engine used in Isaac Sim for accurate rigid body, soft body, and fluid simulation.
+**See Also**: [Week 8: Isaac Sim](/module-3-isaac/week-8)
+
+### Point Cloud {#point-cloud}
+A 3D data structure representing spatial points, typically from LiDAR or depth cameras.
+**See Also**: [Week 9: Isaac ROS](/module-3-isaac/week-9)
+
+## Q
+
+### QoS {#qos}
+**Quality of Service** - DDS policies controlling message reliability, durability, and delivery guarantees.
+**See Also**: [Week 3: ROS 2 Architecture](/module-1-ros2/week-3)
+
+## R
+
+### rclpy {#rclpy}
+The official Python client library for ROS 2, providing APIs for nodes, publishers, subscribers, and services.
+**See Also**: [Week 4: Python rclpy](/module-1-ros2/week-4)
+
+### RTX {#rtx}
+NVIDIA's ray tracing technology enabling photorealistic rendering in Isaac Sim.
+**See Also**: [Week 8: Isaac Sim](/module-3-isaac/week-8)
+
+## S
+
+### SDF {#sdf}
+**Simulation Description Format** - An XML format for describing robots and environments in Gazebo.
+**See Also**: [Week 6: Gazebo](/module-2-digital-twin/week-6)
+
+### Service {#service}
+A synchronous request/response communication pattern in ROS 2.
+**See Also**: [Week 3: ROS 2 Architecture](/module-1-ros2/week-3)
+
+### Sim-to-Real {#sim-to-real}
+The challenge and techniques of transferring behaviors learned in simulation to physical robots.
+**See Also**: [Week 8: Isaac Sim](/module-3-isaac/week-8)
+
+### SLAM {#slam}
+**Simultaneous Localization and Mapping** - Algorithms that build maps while tracking robot position.
+**See Also**: [Week 9: Isaac ROS](/module-3-isaac/week-9)
+
+## T
+
+### TensorRT {#tensorrt}
+NVIDIA's deep learning inference optimizer and runtime for deploying trained models on GPUs.
+**See Also**: [Week 9: Isaac ROS](/module-3-isaac/week-9)
+
+### Topic {#topic}
+A named channel for publish/subscribe communication in ROS 2.
+**See Also**: [Week 3: ROS 2 Architecture](/module-1-ros2/week-3)
+
+### TF2 {#tf2}
+The ROS 2 transform library for tracking coordinate frames over time.
+**See Also**: [Week 5: URDF](/module-1-ros2/week-5)
+
+## U
+
+### URDF {#urdf}
+**Unified Robot Description Format** - An XML format for describing robot geometry, kinematics, and dynamics.
+**See Also**: [Week 5: URDF](/module-1-ros2/week-5)
+
+## V
+
+### VLA {#vla}
+**Vision-Language-Action** - Models that connect visual perception, language understanding, and physical actions.
+**See Also**: [Module 4: VLA](/module-4-vla)
+
+### VSLAM {#vslam}
+**Visual Simultaneous Localization and Mapping** - SLAM using cameras as the primary sensor.
+**See Also**: [Week 9: Isaac ROS](/module-3-isaac/week-9)
+
+## W
+
+### Whisper {#whisper}
+OpenAI's speech recognition model for converting audio to text.
+**See Also**: [Week 11: Voice Commands](/module-4-vla/week-11)
+
+### Workspace {#workspace}
+A directory containing ROS 2 packages, typically organized with `src/`, `build/`, `install/` folders.
+**See Also**: [Week 2: Environment Setup](/intro/week-2)
+
+## X
+
+### Xacro {#xacro}
+**XML Macros** - A macro language for URDF that enables reusable, parameterized robot descriptions.
+**See Also**: [Week 5: URDF](/module-1-ros2/week-5)

@@ -1,0 +1,284 @@
+---
+id: week-5
+title: "Week 5: URDF for Humanoid Robots"
+sidebar_label: "Week 5: URDF"
+sidebar_position: 4
+description: Create robot descriptions using URDF including links, joints, and visual geometry for humanoid robot modeling.
+tags:
+  - urdf
+  - robot-description
+  - kinematics
+  - humanoid
+  - visualization
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 5: URDF for Humanoid Robots
+
+<LearningObjectives objectives={[
+  "Understand URDF structure and syntax for robot description",
+  "Create links with visual and collision geometry",
+  "Define joints for articulated robot motion",
+  "Build a complete humanoid upper body model",
+]} />
+
+## Introduction
+
+URDF (Unified Robot Description Format) is an XML format for describing robot geometry. It defines the physical structure—links (rigid bodies) and joints (connections)—that simulation and visualization tools use to represent your robot.
+
+## URDF Structure
+
+A URDF file consists of links and joints:
+
+```xml title="basic_structure.urdf"
+<?xml version="1.0"?>
+<robot name="my_robot">
+  <!-- Links define rigid bodies -->
+  <link name="base_link">
+    <!-- Visual, collision, inertial properties -->
+  </link>
+
+  <!-- Joints connect links -->
+  <joint name="joint1" type="revolute">
+    <!-- Joint properties -->
+  </joint>
+</robot>
+```
+
+## Links
+
+Links represent rigid bodies with visual and collision properties:
+
+```xml title="link_example.urdf" showLineNumbers
+<link name="torso">
+  <!-- What the robot looks like -->
+  <visual>
+    <origin xyz="0 0 0.25" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.3 0.2 0.5"/>
+    </geometry>
+    <material name="blue">
+      <color rgba="0 0 0.8 1"/>
+    </material>
+  </visual>
+
+  <!-- Collision boundaries for physics -->
+  <collision>
+    <origin xyz="0 0 0.25" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.3 0.2 0.5"/>
+    </geometry>
+  </collision>
+
+  <!-- Mass and inertia for dynamics -->
+  <inertial>
+    <mass value="10.0"/>
+    <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+  </inertial>
+</link>
+```
+
+### Geometry Types
+
+| Type | XML | Use Case |
+|------|-----|----------|
+| Box | `<box size="x y z"/>` | Torso, rectangular parts |
+| Cylinder | `<cylinder radius="r" length="l"/>` | Arms, legs |
+| Sphere | `<sphere radius="r"/>` | Joints, rounded parts |
+| Mesh | `<mesh filename="path.stl"/>` | Complex shapes |
+
+## Joints
+
+Joints define how links move relative to each other:
+
+```xml title="joint_example.urdf" showLineNumbers
+<joint name="shoulder_joint" type="revolute">
+  <parent link="torso"/>
+  <child link="upper_arm"/>
+  <origin xyz="0.15 0 0.4" rpy="0 0 0"/>
+  <axis xyz="0 1 0"/>
+  <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+</joint>
+```
+
+### Joint Types
+
+| Type | Motion | Example |
+|------|--------|---------|
+| `fixed` | No motion | Mount points |
+| `revolute` | Rotation with limits | Elbow, knee |
+| `continuous` | Unlimited rotation | Wheels |
+| `prismatic` | Linear sliding | Telescoping |
+
+## Humanoid Structure
+
+A typical humanoid has this link hierarchy:
+
+```mermaid
+graph TD
+    A[base_link] --> B[torso]
+    B --> C[head]
+    B --> D[left_shoulder]
+    B --> E[right_shoulder]
+    D --> F[left_upper_arm]
+    E --> G[right_upper_arm]
+    F --> H[left_lower_arm]
+    G --> I[right_lower_arm]
+    H --> J[left_hand]
+    I --> K[right_hand]
+```
+
+<Exercise
+  title="Create a Humanoid Upper Body URDF"
+  difficulty="intermediate"
+  duration="60 minutes"
+  objectives={[
+    "Create a URDF file with torso, head, and arms",
+    "Define proper joint limits for realistic motion",
+    "Visualize the model in RViz"
+  ]}
+  prerequisites={[
+    "ROS 2 Humble installed",
+    "Understanding of coordinate frames"
+  ]}
+>
+
+### Step 1: Create Package
+
+```bash title="Terminal"
+cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_cmake humanoid_description
+mkdir -p humanoid_description/urdf humanoid_description/launch
+```
+
+### Step 2: Create URDF File
+
+Create `~/ros2_ws/src/humanoid_description/urdf/humanoid.urdf`:
+
+```xml title="humanoid.urdf"
+<?xml version="1.0"?>
+<robot name="humanoid">
+  <!-- Base/Torso -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.3 0.2 0.5"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.2 0.2 0.8 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Head -->
+  <link name="head">
+    <visual>
+      <geometry>
+        <sphere radius="0.1"/>
+      </geometry>
+      <material name="skin">
+        <color rgba="0.9 0.7 0.6 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="head_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="head"/>
+    <origin xyz="0 0 0.35" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0" upper="1.0" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- Right Arm -->
+  <link name="right_upper_arm">
+    <visual>
+      <origin xyz="0 0 -0.15"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.3"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="right_shoulder" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_upper_arm"/>
+    <origin xyz="-0.2 0 0.2" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14" upper="0.5" effort="50" velocity="2"/>
+  </joint>
+</robot>
+```
+
+### Step 3: Create Launch File
+
+Create `~/ros2_ws/src/humanoid_description/launch/display.launch.py`:
+
+```python title="display.launch.py"
+from launch import LaunchDescription
+from launch_ros.actions import Node
+import os
+from ament_index_python.packages import get_package_share_directory
+
+def generate_launch_description():
+    urdf_file = os.path.join(
+        get_package_share_directory('humanoid_description'),
+        'urdf', 'humanoid.urdf'
+    )
+
+    with open(urdf_file, 'r') as f:
+        robot_description = f.read()
+
+    return LaunchDescription([
+        Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            parameters=[{'robot_description': robot_description}]
+        ),
+        Node(
+            package='rviz2',
+            executable='rviz2',
+            arguments=['-d', os.path.join(
+                get_package_share_directory('humanoid_description'),
+                'config', 'display.rviz'
+            )]
+        ),
+    ])
+```
+
+### Step 4: Build and Run
+
+```bash title="Terminal"
+cd ~/ros2_ws
+colcon build --packages-select humanoid_description
+source install/setup.bash
+ros2 launch humanoid_description display.launch.py
+```
+
+### Expected Output
+
+RViz should open showing your humanoid model with torso, head, and arm.
+
+### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| Model not visible | Add RobotModel display in RViz, set Fixed Frame to base_link |
+| URDF parse error | Check XML syntax, ensure all tags are closed |
+
+</Exercise>
+
+## Summary
+
+- **URDF** describes robot geometry in XML format
+- **Links** define rigid bodies with visual, collision, and inertial properties
+- **Joints** connect links and define motion constraints
+- **Visualization** tools like RViz render URDF models
+- **Humanoid models** require careful joint limit definitions
+
+## Next Steps
+
+In [Module 2](/module-2-digital-twin), you'll use your URDF model in Gazebo simulation, adding physics and sensors for a complete digital twin.

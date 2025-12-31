@@ -208,3 +208,12 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Node.js 20.x LTS, TypeScript 5.x, React 18.x + Docusaurus 3.x (latest stable), @docusaurus/preset-classic, @docusaurus/theme-mermaid, prism-react-renderer, @easyops-cn/docusaurus-search-local (fallback for Algolia) (001-physical-ai-textbook)
+- N/A (static site, file-based content in MDX/Markdown) (001-physical-ai-textbook)
+- TypeScript 5.x (Docusaurus standard) + Docusaurus 3.x, React 18.x, @docusaurus/preset-classic, CSS custom properties (CSS variables) (002-ui-upgrade)
+- N/A - static site, preferences stored in browser localStorage (002-ui-upgrade)
+
+## Recent Changes
+- 001-physical-ai-textbook: Added Node.js 20.x LTS, TypeScript 5.x, React 18.x + Docusaurus 3.x (latest stable), @docusaurus/preset-classic, @docusaurus/theme-mermaid, prism-react-renderer, @easyops-cn/docusaurus-search-local (fallback for Algolia)

@@ -1,0 +1,97 @@
+.exercise {
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: 12px;
+  margin: 2rem 0;
+  overflow: hidden;
+}
+
+.exerciseHeader {
+  background: var(--ifm-color-primary);
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exerciseHeader h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.exerciseMeta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.exerciseBadge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.exerciseContent {
+  padding: 1.5rem;
+}
+
+.exerciseObjectives,
+.exercisePrerequisites {
+  background: var(--ifm-background-surface-color);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.exerciseObjectives h5,
+.exercisePrerequisites h5 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.95rem;
+  color: var(--ifm-color-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exerciseObjectives ul,
+.exercisePrerequisites ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.exerciseObjectives li,
+.exercisePrerequisites li {
+  margin: 0.35rem 0;
+}
+
+.exerciseSteps {
+  margin-top: 1.5rem;
+}
+
+.exerciseSteps h3 {
+  color: var(--ifm-color-primary-dark);
+  border-bottom: 2px solid var(--ifm-color-primary-light);
+  padding-bottom: 0.5rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .exerciseHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .exerciseMeta {
+    flex-wrap: wrap;
+  }
+
+  .exerciseContent {
+    padding: 1rem;
+  }
+}

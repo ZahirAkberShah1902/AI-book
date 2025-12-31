@@ -1,0 +1,96 @@
+---
+id: week-11
+title: "Week 11: Voice Commands with OpenAI Whisper"
+sidebar_label: "Week 11: Voice Commands"
+sidebar_position: 2
+description: Integrate speech-to-text using OpenAI Whisper for natural voice command interfaces.
+tags:
+  - whisper
+  - speech-to-text
+  - voice-commands
+  - nlp
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 11: Voice Commands with OpenAI Whisper
+
+<LearningObjectives objectives={[
+  "Set up OpenAI Whisper for speech-to-text",
+  "Implement real-time audio processing in ROS 2",
+  "Parse voice commands into robot actions",
+  "Handle recognition errors gracefully",
+]} />
+
+## Introduction
+
+Voice commands provide a natural interface for robot control. OpenAI Whisper offers state-of-the-art speech recognition that works across languages and accents, making it ideal for humanoid robot interaction.
+
+## Whisper Integration
+
+```mermaid
+graph LR
+    A[Microphone] --> B[Audio Node]
+    B --> C[Whisper]
+    C --> D[Text]
+    D --> E[Command Parser]
+    E --> F[Robot Action]
+```
+
+## Setting Up Whisper
+
+```python title="whisper_node.py" showLineNumbers
+import whisper
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class WhisperNode(Node):
+    def __init__(self):
+        super().__init__('whisper_node')
+        self.model = whisper.load_model("base")
+        self.publisher = self.create_publisher(String, 'voice_commands', 10)
+
+    def transcribe(self, audio_path):
+        result = self.model.transcribe(audio_path)
+        return result["text"]
+```
+
+<Exercise
+  title="Build a Voice Command Interface"
+  difficulty="intermediate"
+  duration="60 minutes"
+  objectives={[
+    "Install and configure Whisper",
+    "Create a ROS 2 node for voice processing",
+    "Map voice commands to robot actions"
+  ]}
+  prerequisites={[
+    "Python 3.10+",
+    "Microphone access",
+    "PyTorch installed"
+  ]}
+>
+
+### Step 1: Install Whisper
+
+```bash title="Terminal"
+pip install openai-whisper
+```
+
+### Expected Output
+
+Your voice commands should appear as ROS 2 messages on `/voice_commands`.
+
+</Exercise>
+
+## Summary
+
+- **Whisper** provides robust speech-to-text recognition
+- **Real-time processing** enables natural voice interaction
+- **Command parsing** maps speech to robot actions
+
+## Next Steps
+
+In [Week 12](/module-4-vla/week-12), you'll add LLM planning for complex task understanding.

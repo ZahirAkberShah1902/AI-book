@@ -1,0 +1,135 @@
+---
+id: week-13
+title: "Week 13: Capstone Project - Autonomous Humanoid"
+sidebar_label: "Week 13: Capstone"
+sidebar_position: 4
+description: Integrate all course concepts into a complete autonomous humanoid robot demonstration.
+tags:
+  - capstone
+  - integration
+  - demonstration
+  - project
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 13: Capstone Project - Autonomous Humanoid
+
+<LearningObjectives objectives={[
+  "Integrate voice commands, LLM planning, and navigation",
+  "Demonstrate end-to-end autonomous robot behavior",
+  "Document and present your complete system",
+  "Evaluate system performance and identify improvements",
+]} />
+
+## Introduction
+
+The capstone project brings together everything you've learned: ROS 2 fundamentals, simulation, perception, navigation, and AI integration. You'll create a complete demonstration of an autonomous humanoid robot that responds to voice commands.
+
+## System Architecture
+
+```mermaid
+graph TB
+    subgraph "User Interface"
+        A[Voice Input] --> B[Whisper STT]
+    end
+
+    subgraph "Cognitive Layer"
+        B --> C[LLM Planner]
+        C --> D[Action Sequence]
+    end
+
+    subgraph "Execution Layer"
+        D --> E[Nav2 Navigation]
+        D --> F[Manipulation]
+    end
+
+    subgraph "Perception Layer"
+        G[Cameras] --> H[Isaac ROS]
+        H --> E
+    end
+
+    subgraph "Simulation"
+        I[Isaac Sim] --> G
+        E --> I
+        F --> I
+    end
+```
+
+## Project Requirements
+
+### Required Deliverables
+
+1. **Working Demo**: Voice-controlled navigation in simulation
+2. **Documentation**: System architecture and component descriptions
+3. **Video**: 3-5 minute demonstration video
+4. **Presentation**: Technical presentation of your approach
+
+### Evaluation Criteria
+
+| Criterion | Weight | Description |
+|-----------|--------|-------------|
+| Integration | 30% | All components working together |
+| Functionality | 25% | System performs required tasks |
+| Code Quality | 20% | Clean, documented, maintainable code |
+| Documentation | 15% | Clear system description |
+| Presentation | 10% | Effective communication |
+
+<Exercise
+  title="Complete Capstone Integration"
+  difficulty="advanced"
+  duration="8+ hours"
+  objectives={[
+    "Integrate all course components",
+    "Create a voice-controlled navigation demo",
+    "Document your system architecture",
+    "Prepare a demonstration video"
+  ]}
+  prerequisites={[
+    "Completed Weeks 1-12",
+    "All required software installed"
+  ]}
+>
+
+### Step 1: System Integration
+
+Create a launch file that brings up all components:
+- Isaac Sim with your humanoid robot
+- Whisper voice recognition node
+- LLM planner node
+- Nav2 navigation stack
+
+### Step 2: Test Scenarios
+
+Test these voice commands:
+- "Go to the kitchen"
+- "Find the red ball"
+- "Navigate to the charging station"
+
+### Step 3: Document and Present
+
+Prepare your documentation and demonstration video.
+
+### Expected Output
+
+A complete autonomous humanoid demonstration with voice control.
+
+</Exercise>
+
+## Congratulations!
+
+You've completed the Physical AI & Humanoid Robotics course! You now have the skills to build intelligent robots that perceive, reason, and act in the physical world.
+
+## Next Steps
+
+- Contribute to open-source robotics projects
+- Explore research papers on embodied AI
+- Build your own physical robot
+- Join the ROS 2 community
+
+## Resources
+
+- [ROS 2 Discourse](https://discourse.ros.org/)
+- [NVIDIA Developer Forums](https://forums.developer.nvidia.com/)
+- [Physical AI Research Papers](https://arxiv.org/list/cs.RO/recent)

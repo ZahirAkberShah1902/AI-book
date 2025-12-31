@@ -1,0 +1,156 @@
+---
+id: setup
+title: Setup Guide
+sidebar_label: Setup
+sidebar_position: 4
+description: Complete setup and installation instructions for all course software.
+---
+
+# Setup Guide
+
+This guide walks you through installing all software required for the Physical AI & Humanoid Robotics course. Follow these instructions before starting the course content.
+
+## Quick Start
+
+If you're already comfortable with Linux and ROS, here's the minimal setup:
+
+```bash title="Quick Install"
+# Update system
+sudo apt update && sudo apt upgrade -y
+
+# Install ROS 2 Humble
+sudo apt install ros-humble-desktop
+
+# Source ROS 2
+echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+
+# Create workspace
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws && colcon build
+echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
+```
+
+## Detailed Installation
+
+For step-by-step instructions, see [Week 2: Environment Setup](/intro/week-2).
+
+### Prerequisites
+
+Before installing:
+
+1. **Operating System**: Ubuntu 22.04 LTS
+   - Fresh install recommended
+   - Dual boot or VM with 50+ GB storage
+
+2. **Internet**: Stable connection for downloads (~20 GB)
+
+3. **Time**: Allow 2-3 hours for complete setup
+
+### Installation Order
+
+Install components in this order to avoid dependency issues:
+
+```mermaid
+graph LR
+    A[Ubuntu 22.04] --> B[ROS 2 Humble]
+    B --> C[Gazebo]
+    B --> D[Development Tools]
+    C --> E[Isaac Sim]
+    E --> F[Isaac ROS]
+```
+
+## Verification Commands
+
+Run these commands to verify your installation:
+
+```bash title="Verification"
+# Ubuntu version
+lsb_release -a
+
+# ROS 2 version
+ros2 --version
+
+# Python version
+python3 --version
+
+# Gazebo
+gazebo --version
+
+# NVIDIA driver (if GPU)
+nvidia-smi
+```
+
+## Common Issues
+
+### ROS 2 Not Found
+
+```bash
+# Solution: Source ROS 2
+source /opt/ros/humble/setup.bash
+
+# Make permanent
+echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+```
+
+### Gazebo Won't Launch
+
+```bash
+# Solution: Install missing packages
+sudo apt install ros-humble-gazebo-ros-pkgs
+
+# Check display
+echo $DISPLAY  # Should show :0 or similar
+```
+
+### NVIDIA Driver Issues
+
+```bash
+# Check current driver
+nvidia-smi
+
+# Install recommended driver
+sudo ubuntu-drivers autoinstall
+sudo reboot
+```
+
+## Cloud Setup
+
+For cloud development (AWS, GCP, Azure):
+
+1. Launch Ubuntu 22.04 instance
+2. Attach GPU if needed (p3.2xlarge for AWS)
+3. Install NVIDIA drivers
+4. Follow standard installation steps
+5. Use X forwarding or VNC for GUI applications
+
+## Docker Alternative
+
+If you prefer containerized development:
+
+```bash title="Docker Setup"
+# Pull ROS 2 Humble image
+docker pull ros:humble
+
+# Run with GUI support
+docker run -it \
+  --env DISPLAY=$DISPLAY \
+  --volume /tmp/.X11-unix:/tmp/.X11-unix \
+  ros:humble
+```
+
+## Next Steps
+
+Once setup is complete:
+
+1. Verify all [hardware requirements](/resources/hardware) are met
+2. Complete [Week 2](/intro/week-2) exercises
+3. Begin [Module 1](/module-1-ros2)
+
+## Getting Help
+
+If you encounter issues:
+
+- Check error messages carefully
+- Search the [ROS Answers](https://answers.ros.org/)
+- Consult [ROS 2 Troubleshooting](https://docs.ros.org/en/humble/Troubleshooting.html)

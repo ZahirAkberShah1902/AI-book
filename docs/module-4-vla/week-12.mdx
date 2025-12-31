@@ -1,0 +1,104 @@
+---
+id: week-12
+title: "Week 12: LLM Cognitive Planning"
+sidebar_label: "Week 12: LLM Planning"
+sidebar_position: 3
+description: Use large language models for task decomposition and cognitive planning in robotics.
+tags:
+  - llm
+  - planning
+  - task-decomposition
+  - langchain
+---
+
+import LearningObjectives from '@site/src/components/LearningObjectives';
+import Exercise from '@site/src/components/Exercise';
+
+# Week 12: LLM Cognitive Planning
+
+<LearningObjectives objectives={[
+  "Integrate LLMs for natural language task understanding",
+  "Implement task decomposition from high-level commands",
+  "Use chain-of-thought reasoning for robot planning",
+  "Handle ambiguous or incomplete instructions",
+]} />
+
+## Introduction
+
+Large Language Models (LLMs) can serve as cognitive planners for robots, breaking down high-level instructions like "make me breakfast" into executable action sequences.
+
+## LLM Planning Pipeline
+
+```mermaid
+graph TB
+    A[Natural Language Command] --> B[LLM]
+    B --> C[Task Decomposition]
+    C --> D[Action Sequence]
+    D --> E[Robot Executor]
+    E --> F[Feedback]
+    F --> B
+```
+
+## Task Decomposition
+
+```python title="llm_planner.py" showLineNumbers
+from langchain import LLMChain, PromptTemplate
+
+PLANNER_PROMPT = """
+You are a robot task planner. Given a high-level command,
+break it down into a sequence of executable robot actions.
+
+Available actions: navigate(location), pick(object), place(location), speak(message)
+
+Command: {command}
+Action sequence:
+"""
+
+def plan_task(command: str) -> list:
+    chain = LLMChain(llm=llm, prompt=PromptTemplate.from_template(PLANNER_PROMPT))
+    result = chain.run(command=command)
+    return parse_actions(result)
+```
+
+<Exercise
+  title="Build an LLM Task Planner"
+  difficulty="advanced"
+  duration="90 minutes"
+  objectives={[
+    "Set up LangChain for robot planning",
+    "Define available robot actions",
+    "Test planning with various commands"
+  ]}
+  prerequisites={[
+    "OpenAI API key or local LLM",
+    "LangChain installed"
+  ]}
+>
+
+### Step 1: Install LangChain
+
+```bash title="Terminal"
+pip install langchain openai
+```
+
+### Expected Output
+
+Given "bring me a cup of coffee", the planner should output:
+```
+1. navigate(kitchen)
+2. pick(coffee_cup)
+3. navigate(user_location)
+4. place(table)
+```
+
+</Exercise>
+
+## Summary
+
+- **LLMs** enable natural language task understanding
+- **Task decomposition** breaks complex commands into actions
+- **Chain-of-thought** reasoning improves planning quality
+
+## Next Steps
+
+In [Week 13](/module-4-vla/week-13), you'll integrate everything into a capstone project.

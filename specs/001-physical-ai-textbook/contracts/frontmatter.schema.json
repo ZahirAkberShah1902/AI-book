@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Content Frontmatter Schemas",
+  "description": "JSON Schema definitions for MDX/Markdown frontmatter in the Physical AI Textbook",
+  "definitions": {
+    "moduleIndex": {
+      "title": "Module Index Frontmatter",
+      "description": "Frontmatter schema for module overview pages (docs/<module>/index.md)",
+      "type": "object",
+      "required": ["id", "title", "sidebar_label", "sidebar_position", "description"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^module-[1-4]$",
+          "description": "Unique module identifier (module-1, module-2, module-3, module-4)"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "^Module [1-4]: .+$",
+          "description": "Full module title (e.g., 'Module 1: The Robotic Nervous System - ROS 2')"
+        },
+        "sidebar_label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Short label for sidebar navigation"
+        },
+        "sidebar_position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Position in sidebar (1-based)"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 160,
+          "description": "SEO description (50-160 characters)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "weekContent": {
+      "title": "Weekly Chapter Frontmatter",
+      "description": "Frontmatter schema for weekly content pages (docs/<module>/week-N.mdx)",
+      "type": "object",
+      "required": ["id", "title", "sidebar_label", "sidebar_position", "description", "tags"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^week-(1[0-3]|[1-9])$",
+          "description": "Unique week identifier (week-1 through week-13)"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "^Week (1[0-3]|[1-9]): .+$",
+          "description": "Full title with week number (e.g., 'Week 3: ROS 2 Architecture')"
+        },
+        "sidebar_label": {
+          "type": "string",
+          "maxLength": 35,
+          "description": "Short label for sidebar"
+        },
+        "sidebar_position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Position within module sidebar"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 160,
+          "description": "SEO description"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30
+          },
+          "minItems": 2,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "description": "Topic tags for search and categorization"
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Additional SEO keywords (optional)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "introContent": {
+      "title": "Introduction Content Frontmatter",
+      "description": "Frontmatter for intro section pages (docs/intro/*.mdx)",
+      "type": "object",
+      "required": ["id", "title", "sidebar_label", "sidebar_position", "description"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(intro|week-[12])$",
+          "description": "Intro page identifier"
+        },
+        "title": {
+          "type": "string",
+          "description": "Page title"
+        },
+        "sidebar_label": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "sidebar_position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "description": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 160
+        },
+        "slug": {
+          "type": "string",
+          "description": "Custom URL slug (optional, use for index pages)"
+        }
+      }
+    },
+    "resourcePage": {
+      "title": "Resource Page Frontmatter",
+      "description": "Frontmatter for resource pages (hardware, glossary, assessment, setup)",
+      "type": "object",
+      "required": ["id", "title", "sidebar_label", "sidebar_position"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["hardware", "glossary", "assessment", "setup"],
+          "description": "Resource page identifier"
+        },
+        "title": {
+          "type": "string",
+          "description": "Page title"
+        },
+        "sidebar_label": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "sidebar_position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "description": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 160
+        }
+      }
+    }
+  },
+  "examples": {
+    "moduleIndex": {
+      "id": "module-1",
+      "title": "Module 1: The Robotic Nervous System - ROS 2",
+      "sidebar_label": "Module 1: ROS 2",
+      "sidebar_position": 2,
+      "description": "Master ROS 2 fundamentals including nodes, topics, services, and URDF for humanoid robot development."
+    },
+    "weekContent": {
+      "id": "week-3",
+      "title": "Week 3: ROS 2 Architecture Fundamentals",
+      "sidebar_label": "Week 3: ROS 2 Architecture",
+      "sidebar_position": 1,
+      "description": "Learn the core concepts of ROS 2 including computation graphs, nodes, topics, and message passing.",
+      "tags": ["ros2", "nodes", "topics", "computation-graph", "middleware"]
+    },
+    "introContent": {
+      "id": "intro",
+      "title": "Course Overview",
+      "sidebar_label": "Overview",
+      "sidebar_position": 1,
+      "description": "Introduction to the Physical AI & Humanoid Robotics course covering 4 modules over 13 weeks.",
+      "slug": "/"
+    },
+    "resourcePage": {
+      "id": "hardware",
+      "title": "Hardware Requirements",
+      "sidebar_label": "Hardware",
+      "sidebar_position": 1,
+      "description": "Complete hardware and software requirements for the Physical AI & Humanoid Robotics course."
+    }
+  }
+}
